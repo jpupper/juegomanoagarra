@@ -249,6 +249,123 @@ canvas {
     border-radius: 20px;
 }
 
+/* Game Container - Fullscreen */
+.game-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #000;
+}
+
+.game-container #canvas-container {
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+.game-container #canvas-container canvas {
+    border-radius: 0;
+}
+
+/* Game UI */
+.game-ui {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.game-stats {
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px);
+    padding: 20px 30px;
+    border-radius: 15px;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.game-stats h2 {
+    font-size: 24px;
+    margin-bottom: 10px;
+    color: #FFD700;
+}
+
+.game-stats p {
+    font-size: 18px;
+    margin: 5px 0;
+}
+
+.lives-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.life-icon {
+    width: 30px;
+    height: 30px;
+    background: #ff4444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+}
+
+.life-icon.lost {
+    background: #333;
+    opacity: 0.3;
+}
+
+/* Game Over Screen */
+.game-over-screen {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(20px);
+    padding: 60px 80px;
+    border-radius: 30px;
+    text-align: center;
+    z-index: 2000;
+    border: 3px solid #ff4444;
+    box-shadow: 0 0 50px rgba(255, 68, 68, 0.5);
+}
+
+.game-over-screen h1 {
+    font-size: 72px;
+    color: #ff4444;
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px rgba(255, 68, 68, 0.8);
+}
+
+.game-over-screen p {
+    font-size: 32px;
+    color: white;
+    margin: 10px 0;
+}
+
+.game-over-screen .final-score {
+    font-size: 48px;
+    color: #FFD700;
+    margin: 20px 0;
+    font-weight: bold;
+}
+
 @media (max-width: 768px) {
     .sidebar {
         width: 100%;
@@ -276,5 +393,29 @@ canvas {
     
     .sketch-title-header p {
         font-size: 16px;
+    }
+    
+    .game-stats {
+        padding: 15px 20px;
+    }
+    
+    .game-stats h2 {
+        font-size: 18px;
+    }
+    
+    .game-stats p {
+        font-size: 14px;
+    }
+    
+    .game-over-screen {
+        padding: 40px 50px;
+    }
+    
+    .game-over-screen h1 {
+        font-size: 48px;
+    }
+    
+    .game-over-screen p {
+        font-size: 24px;
     }
 }
